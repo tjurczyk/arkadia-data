@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema",
+  "$id": "http://github.com/tjurczyk/arkadia-data/grammar_data.schema.json",
+  "type": "array",
+  "title": "Grammar data schema",
+  "description": "Odmiana rzeczownikow (mianownik, dopelniacz, celownik, biernik, narzednik, miejscownik) w formie, jaka wypisuje gra: [[l.poj.],[l.mn.],rodzaj]. l.poj. jest pusta dla rzeczownikow wystepujacych tylko w l.mn. Rodzaj: 1 meski osobowy, 2 meski zywotny, 3 meski niezywotny, 4 zenski, 5 nijaki osobowy, 6 nijaki. Opcjonalny czwarty element {\"blad_w_grze\": {przypadek: poprawna forma}} oznacza, ze gra blednie odmienia l.poj.",
+  "definitions": {
+    "forms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "gender": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 6
+    },
+    "notes": {
+      "type": "object",
+      "properties": {
+        "blad_w_grze": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string"
+          },
+          "propertyNames": {
+            "enum": [
+              "mianownik",
+              "dopelniacz",
+              "celownik",
+              "biernik",
+              "narzednik",
+              "miejscownik"
+            ]
+          }
+        }
+      },
+      "required": [
+        "blad_w_grze"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "items": {
+    "type": "array",
+    "items": [
+      {
+        "oneOf": [
+          {
+            "$ref": "#/definitions/forms"
+          },
+          {
+            "type": "array",
+            "maxItems": 0
+          }
+        ]
+      },
+      {
+        "$ref": "#/definitions/forms"
+      },
+      {
+        "$ref": "#/definitions/gender"
+      },
+      {
+        "$ref": "#/definitions/notes"
+      }
+    ],
+    "minItems": 3,
+    "maxItems": 4,
+    "additionalItems": false
+  }
+}
