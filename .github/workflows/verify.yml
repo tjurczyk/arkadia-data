@@ -32,3 +32,8 @@ jobs:
         env:
           INPUT_SCHEMA: magics_data_v3.schema.json
           INPUT_JSONS: magics_data_v3.json
+      - name: Validate Grammar JSON
+        uses: docker://orrosenblatt/validate-json-action:latest
+        env:
+          INPUT_SCHEMA: grammar_data.schema.json
+          INPUT_JSONS: grammar_data.json
